@@ -341,28 +341,38 @@ function showVote() {
   window.scrollTo(0, 0);
 }
 
+/* 연결 확인: GET 은 응답을 읽을 수 있으므로 {"result":"ok"} 를 확인한다. */
+async function checkEndpoint() {
+  const ctrl = new AbortController();
+  const timer = setTimeout(function () { ctrl.abort(); }, 8000);
+  try {
+    const res = await fetch(SCRIPT_URL + (SCRIPT_URL.indexOf("?") >= 0 ? "&" : "?") + "ping=" + Date.now(), {
+      method: "GET",
+      cache: "no-store",
+      signal: ctrl.signal
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    if (!data || data.result !== "ok") throw new Error("엔드포인트 응답 이상");
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function sendVote(name) {
-  const res = await fetch(SCRIPT_URL, {
+  /*
+    Apps Script 는 POST 결과를 googleusercontent.com 으로 302 로 넘기는데 그 주소는
+    POST 를 405 로 받아 CORS 가 막힌다. 그래서 본문은 읽지 않고(no-cors) 요청만 보낸다.
+    대신 보내기 전에 GET 핑으로 배포가 살아 있는지 확인해, 깨진 배포에 성공 화면이
+    모여 나오는 일을 막는다.
+  */
+  await checkEndpoint();
+  await fetch(SCRIPT_URL, {
     method: "POST",
-    redirect: "follow",
+    mode: "no-cors",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify({ name: name })
   });
-  if (!res.ok) throw new Error("HTTP " + res.status);
-  // 시트 스크립트는 {"result":"ok"} 를 돌려준다. 응답 본문을 읽을 수 있으면 결과까지 확인한다.
-  // (배포 설정에 따라 본문이 비어 있거나 읽히지 않을 수 있어, 그 경우만 정상으로 본다.)
-  const text = await res.text();
-  if (!text) return true;
-  let data = null;
-  try { data = JSON.parse(text); } catch (e) { data = null; }
-  if (data) {
-    if (data.result === "error") throw new Error(data.message || "저장 실패");
-    return true;
-  }
-  // JSON 이 아닌 응답은 구글 쪽 오류 페이지일 가능성이 높다 → 성공으로 처리하지 않는다.
-  if (/Script function not found|doPost|doGet|Error<\/title>/i.test(text)) {
-    throw new Error("Apps Script 배포에 문제가 있습니다.");
-  }
   return true;
 }
 
