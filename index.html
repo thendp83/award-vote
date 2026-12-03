@@ -303,7 +303,7 @@
    아래 SCRIPT_URL 에 그대로 붙여넣으면 됩니다.
    예) const SCRIPT_URL = "https://script.google.com/macros/s/AKfy.../exec";
    ========================================================= */
-const SCRIPT_URL = "";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyNvcz_aJOGRCBlpT5u4WnkPQjw9NTPyml58x_2EWNgPNBBkOmAXAgHqARn3ZU7VYM/exec";
 
 const STORAGE_KEY = "award-vote-2026-submitted";
 
@@ -349,13 +349,19 @@ async function sendVote(name) {
     body: JSON.stringify({ name: name })
   });
   if (!res.ok) throw new Error("HTTP " + res.status);
-  // 시트 스크립트가 JSON 을 돌려주면 결과도 한 번 확인한다.
-  try {
-    const data = await res.json();
-    if (data && data.result === "error") throw new Error(data.message || "저장 실패");
-  } catch (e) {
-    if (e instanceof SyntaxError) return true; // 빈 응답·일반 텍스트는 정상으로 본다
-    throw e;
+  // 시트 스크립트는 {"result":"ok"} 를 돌려준다. 응답 본문을 읽을 수 있으면 결과까지 확인한다.
+  // (배포 설정에 따라 본문이 비어 있거나 읽히지 않을 수 있어, 그 경우만 정상으로 본다.)
+  const text = await res.text();
+  if (!text) return true;
+  let data = null;
+  try { data = JSON.parse(text); } catch (e) { data = null; }
+  if (data) {
+    if (data.result === "error") throw new Error(data.message || "저장 실패");
+    return true;
+  }
+  // JSON 이 아닌 응답은 구글 쪽 오류 페이지일 가능성이 높다 → 성공으로 처리하지 않는다.
+  if (/Script function not found|doPost|doGet|Error<\/title>/i.test(text)) {
+    throw new Error("Apps Script 배포에 문제가 있습니다.");
   }
   return true;
 }
