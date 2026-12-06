@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0f1124">
-<title>올해의 우수 사원 투표</title>
-<meta name="description" content="무기명 투표 · 이름만 적어 주세요. 누가 투표했는지는 기록되지 않습니다.">
+<title>올해의 우수 사원 투표 · 마감</title>
+<meta name="description" content="투표가 마감되었습니다. 참여해 주셔서 감사합니다. 집계 결과는 12월 8일(화) 팀 회식에서 발표합니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="올해의 우수 사원 투표">
-<meta property="og:title" content="올해의 우수 사원 투표">
-<meta property="og:description" content="무기명 투표 · 이름만 적어 주세요. 누가 투표했는지는 기록되지 않습니다.">
+<meta property="og:title" content="올해의 우수 사원 투표 · 마감">
+<meta property="og:description" content="투표가 마감되었습니다. 참여해 주셔서 감사합니다. 집계 결과는 12월 8일(화) 팀 회식에서 발표합니다.">
 <meta property="og:image" content="https://thendp83.github.io/award-vote/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -75,139 +75,72 @@
     text-transform:uppercase;
   }
   h1{
-    margin:0 0 12px;
+    margin:0 0 6px;
     font-size:23px;
     line-height:1.32;
     font-weight:800;
     letter-spacing:-.03em;
     text-align:center;
   }
-  .notice{
-    margin:0 auto 24px;
-    max-width:330px;
-    padding:11px 14px;
-    border-radius:13px;
+  .subtitle{
+    margin:0;
+    text-align:center;
+    font-size:12.5px;
+    line-height:1.6;
+    color:#9ba0b0;
+  }
+  .divider{
+    height:1px;
+    margin:22px 0 24px;
+    background:linear-gradient(90deg,transparent,var(--line) 18%,var(--line) 82%,transparent);
+  }
+  /* 마감 안내 */
+  .closed{
+    text-align:center;
+    animation:rise .32s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .seal{
+    width:66px;height:66px;margin:0 auto 16px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 42%, #eef0f8 0%, #e2e5f1 100%);
+    box-shadow:0 0 0 1px rgba(20,22,43,.07) inset, 0 6px 16px -10px rgba(20,22,43,.35);
+  }
+  .seal svg{width:30px;height:30px;display:block}
+  .closed-title{
+    margin:0 0 10px;
+    font-size:20px;font-weight:800;letter-spacing:-.03em;
+    line-height:1.4;
+  }
+  .closed-sub{
+    margin:0 auto 20px;
+    max-width:290px;
+    font-size:13.5px;line-height:1.7;color:var(--ink-soft);
+  }
+  .closed-sub b{color:#3d4152;font-weight:700}
+  .closed-meta{
+    display:inline-block;
+    margin:0;
+    padding:8px 15px;
+    border-radius:999px;
     background:#f6f7fc;
     border:1px solid #eceefa;
-    color:var(--ink-soft);
-    font-size:12.5px;
-    line-height:1.62;
-    text-align:center;
-  }
-  .notice b{color:#3d4152;font-weight:700}
-  label.field-label{
-    display:block;
-    font-size:12.5px;font-weight:700;color:#3d4152;
-    margin:0 0 8px 2px;
-  }
-  .input{
-    width:100%;
-    height:54px;
-    padding:0 16px;
-    font-size:16px;               /* iOS 자동 확대 방지 */
-    font-family:inherit;
-    color:var(--ink);
-    background:#fbfbfe;
-    border:1.6px solid var(--line);
-    border-radius:15px;
-    outline:none;
-    transition:border-color .16s ease, box-shadow .16s ease, background .16s ease;
-    appearance:none;
-  }
-  .input::placeholder{color:#a3a7b8}
-  .input:focus{
-    border-color:var(--brand);
-    background:#fff;
-    box-shadow:0 0 0 4px rgba(79,70,229,.12);
-  }
-  .input.invalid{
-    border-color:#e2574c;
-    box-shadow:0 0 0 4px rgba(226,87,76,.10);
-  }
-  .btn{
-    width:100%;
-    height:56px;
-    margin-top:14px;
-    border:0;
-    border-radius:15px;
-    font-family:inherit;
-    font-size:16.5px;
-    font-weight:800;
+    font-size:12px;font-weight:600;
+    color:#7a7f92;
     letter-spacing:-.01em;
-    color:#fff;
-    cursor:pointer;
-    background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 100%);
-    box-shadow:0 12px 24px -10px rgba(79,70,229,.75);
-    transition:transform .1s ease, box-shadow .16s ease, opacity .16s ease;
   }
-  .btn:active{transform:scale(.985);box-shadow:0 6px 14px -8px rgba(79,70,229,.7)}
-  .btn:disabled{opacity:.62;cursor:default;box-shadow:none}
-  .spinner{
-    display:inline-block;width:15px;height:15px;margin-right:7px;
-    vertical-align:-2px;
-    border:2px solid rgba(255,255,255,.45);
-    border-top-color:#fff;border-radius:50%;
-    animation:spin .7s linear infinite;
-  }
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .status{
-    display:none;
-    margin-top:12px;
-    padding:10px 13px;
-    border-radius:12px;
-    font-size:13px;line-height:1.55;
-    text-align:center;
-  }
-  .status.show{display:block;animation:fade .2s ease}
-  .status.info{background:#fff7e6;border:1px solid #f6e2b8;color:#8a6512}
-  .status.error{background:#fdf0ef;border:1px solid #f7d3cf;color:#b03a30}
-  @keyframes fade{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}
   .foot{
-    margin:18px 0 0;
+    margin:20px 0 0;
     text-align:center;
     font-size:11.5px;
     line-height:1.6;
     color:#9ba0b0;
   }
-  /* 완료 화면 */
-  #done{display:none}
-  #done.show{display:block;animation:rise .32s cubic-bezier(.2,.8,.2,1)}
-  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  .check-wrap{
-    width:78px;height:78px;margin:6px auto 20px;
-    border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    background:radial-gradient(circle at 50% 45%, #e8f8f1 0%, #d6f2e6 100%);
-    box-shadow:0 0 0 1px rgba(18,160,106,.14) inset;
-  }
-  .check-wrap svg{width:40px;height:40px}
-  .check-path{
-    stroke-dasharray:48;
-    stroke-dashoffset:48;
-    animation:draw .45s .12s ease forwards;
-  }
-  @keyframes draw{to{stroke-dashoffset:0}}
-  .done-title{
-    margin:0 0 8px;
-    font-size:21px;font-weight:800;letter-spacing:-.03em;
-    line-height:1.4;text-align:center;
-  }
-  .done-sub{
-    margin:0 auto 20px;
-    max-width:290px;
-    font-size:13px;line-height:1.65;color:var(--ink-soft);text-align:center;
-  }
-  .done-device{
-    margin:0 auto 18px;
-    padding:10px 14px;
-    max-width:320px;
-    border-radius:12px;
-    background:#f6f7fc;border:1px solid #eceefa;
-    font-size:12px;line-height:1.55;color:#7a7f92;text-align:center;
-  }
   @media (max-width:360px){
     .card{padding:26px 18px 20px;border-radius:22px}
     h1{font-size:21px}
+    .closed-title{font-size:19px}
   }
   @media (min-width:560px){
     body{padding:40px}
@@ -215,7 +148,6 @@
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none !important;transition:none !important}
-    .check-path{stroke-dashoffset:0}
   }
 </style>
 </head>
@@ -223,186 +155,40 @@
 <div class="wrap">
   <main class="card" id="card">
 
-    <!-- 투표 화면 -->
-    <section id="vote">
-      <div class="badge" aria-hidden="true">
+    <div class="badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M7 4.5h10v3.2a5 5 0 0 1-10 0V4.5Z" fill="url(#g1)" stroke="#c98a1e" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M7 5.6H5.2a2.2 2.2 0 0 0 2.2 4.2M17 5.6h1.8a2.2 2.2 0 0 1-2.2 4.2" stroke="#c98a1e" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M12 12.7v3.1M9 18.6h6M9.6 18.6c0-1.1.9-1.9 2.4-1.9s2.4.8 2.4 1.9" stroke="#c98a1e" stroke-width="1.3" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="g1" x1="7" y1="4.5" x2="17" y2="12" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#f8dfa6"/><stop offset="1" stop-color="#e8b04b"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <p class="eyebrow">2026 Team Award</p>
+    <h1>올해의 우수 사원 투표</h1>
+    <p class="subtitle">무기명 투표</p>
+
+    <div class="divider"></div>
+
+    <section class="closed" role="status" aria-live="polite">
+      <div class="seal" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M7 4.5h10v3.2a5 5 0 0 1-10 0V4.5Z" fill="url(#g1)" stroke="#c98a1e" stroke-width="1.3" stroke-linejoin="round"/>
-          <path d="M7 5.6H5.2a2.2 2.2 0 0 0 2.2 4.2M17 5.6h1.8a2.2 2.2 0 0 1-2.2 4.2" stroke="#c98a1e" stroke-width="1.3" stroke-linecap="round"/>
-          <path d="M12 12.7v3.1M9 18.6h6M9.6 18.6c0-1.1.9-1.9 2.4-1.9s2.4.8 2.4 1.9" stroke="#c98a1e" stroke-width="1.3" stroke-linecap="round"/>
-          <defs>
-            <linearGradient id="g1" x1="7" y1="4.5" x2="17" y2="12" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#f8dfa6"/><stop offset="1" stop-color="#e8b04b"/>
-            </linearGradient>
-          </defs>
+          <circle cx="12" cy="12" r="9" stroke="#8d92a6" stroke-width="1.5" opacity=".45"/>
+          <path d="M8.3 12.3l2.6 2.6 4.9-5.4" stroke="#5c6070" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
-
-      <p class="eyebrow">2026 Team Award</p>
-      <h1>올해의 우수 사원 투표</h1>
-      <p class="notice">무기명 투표 · 입력하신 이름만 집계되며<br>누가 투표했는지는 기록되지 않습니다.</p>
-
-      <form id="voteForm" novalidate autocomplete="off">
-        <label class="field-label" for="nameInput">올해의 우수 사원 이름</label>
-        <input
-          class="input"
-          id="nameInput"
-          name="name"
-          type="text"
-          inputmode="text"
-          enterkeyhint="send"
-          maxlength="30"
-          placeholder="이름을 적어 주세요"
-          aria-label="올해의 우수 사원 이름"
-          autocomplete="off"
-          autocapitalize="off"
-          spellcheck="false"
-        >
-        <button class="btn" id="submitBtn" type="submit">투표 전송하기</button>
-      </form>
-
-      <div class="status" id="status" role="status" aria-live="polite"></div>
-
-      <p class="foot">한 사람의 한 표, 마음 편히 남겨 주세요.</p>
+      <h2 class="closed-title">투표가 마감되었습니다</h2>
+      <p class="closed-sub">참여해 주셔서 감사합니다.<br>집계 결과는 <b>12월 8일(화) 팀 회식</b>에서 발표합니다.</p>
+      <p class="closed-meta">마감 · 12월 6일(일)</p>
     </section>
 
-    <!-- 완료 화면 -->
-    <section id="done">
-      <div class="check-wrap" aria-hidden="true">
-        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="20" cy="20" r="18" stroke="#12a06a" stroke-width="2.4" opacity=".18"/>
-          <path class="check-path" d="M12.5 20.6l5.1 5.1 10-10.4" stroke="#12a06a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <h2 class="done-title">투표가 정상적으로<br>접수되었습니다!</h2>
-      <p class="done-sub">소중한 한 표 감사합니다.<br>집계 결과는 주최자만 확인합니다.</p>
-      <p class="done-device" id="doneDevice" hidden>이 기기에서는 이미 투표를 마쳤어요.</p>
-    </section>
+    <p class="foot">소중한 한 표, 감사했습니다.</p>
 
   </main>
 </div>
-
-<script>
-/* =========================================================
-   구글 시트 연결: Apps Script 웹앱 배포 후 나온 URL을
-   아래 SCRIPT_URL 에 그대로 붙여넣으면 됩니다.
-   예) const SCRIPT_URL = "https://script.google.com/macros/s/AKfy.../exec";
-   ========================================================= */
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyNvcz_aJOGRCBlpT5u4WnkPQjw9NTPyml58x_2EWNgPNBBkOmAXAgHqARn3ZU7VYM/exec";
-
-const STORAGE_KEY = "award-vote-2026-submitted-20261203-1221";
-
-const form      = document.getElementById("voteForm");
-const input     = document.getElementById("nameInput");
-const submitBtn = document.getElementById("submitBtn");
-const statusEl  = document.getElementById("status");
-const voteView  = document.getElementById("vote");
-const doneView  = document.getElementById("done");
-const doneDevice= document.getElementById("doneDevice");
-
-let sending = false;
-
-function setStatus(message, type) {
-  statusEl.textContent = message;
-  statusEl.className = "status show " + (type || "info");
-}
-
-function clearStatus() {
-  statusEl.textContent = "";
-  statusEl.className = "status";
-}
-
-function showDone(fromStorage) {
-  voteView.style.display = "none";
-  doneView.classList.add("show");
-  doneDevice.hidden = !fromStorage;
-  window.scrollTo(0, 0);
-}
-
-/* 연결 확인: GET 은 응답을 읽을 수 있으므로 {"result":"ok"} 를 확인한다. */
-async function checkEndpoint() {
-  const ctrl = new AbortController();
-  const timer = setTimeout(function () { ctrl.abort(); }, 8000);
-  try {
-    const res = await fetch(SCRIPT_URL + (SCRIPT_URL.indexOf("?") >= 0 ? "&" : "?") + "ping=" + Date.now(), {
-      method: "GET",
-      cache: "no-store",
-      signal: ctrl.signal
-    });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const data = await res.json();
-    if (!data || data.result !== "ok") throw new Error("엔드포인트 응답 이상");
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-async function sendVote(name) {
-  /*
-    Apps Script 는 POST 결과를 googleusercontent.com 으로 302 로 넘기는데 그 주소는
-    POST 를 405 로 받아 CORS 가 막힌다. 그래서 본문은 읽지 않고(no-cors) 요청만 보낸다.
-    대신 보내기 전에 GET 핑으로 배포가 살아 있는지 확인해, 깨진 배포에 성공 화면이
-    모여 나오는 일을 막는다.
-  */
-  await checkEndpoint();
-  await fetch(SCRIPT_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ name: name })
-  });
-  return true;
-}
-
-form.addEventListener("submit", async function (event) {
-  event.preventDefault();
-  if (sending) return;
-
-  const name = input.value.trim();
-  input.classList.remove("invalid");
-
-  if (!name) {
-    input.classList.add("invalid");
-    setStatus("이름을 적어 주세요.", "error");
-    input.focus();
-    return;
-  }
-
-  // 테스트 모드: 구글 시트 주소가 아직 없을 때
-  if (!SCRIPT_URL) {
-    setStatus("아직 구글 시트 연결 전입니다 (테스트 모드)", "info");
-    return;
-  }
-
-  sending = true;
-  submitBtn.disabled = true;
-  submitBtn.innerHTML = '<span class="spinner"></span>전송 중…';
-  clearStatus();
-
-  try {
-    await sendVote(name);
-    try { localStorage.setItem(STORAGE_KEY, "1"); } catch (e) {}
-    showDone(false);
-  } catch (err) {
-    setStatus("전송에 실패했어요. 잠시 후 다시 시도해 주세요.", "error");
-  } finally {
-    sending = false;
-    submitBtn.disabled = false;
-    submitBtn.textContent = "투표 전송하기";
-  }
-});
-
-input.addEventListener("input", function () {
-  if (input.classList.contains("invalid") && input.value.trim()) {
-    input.classList.remove("invalid");
-    clearStatus();
-  }
-});
-
-// 이미 이 기기에서 투표한 경우 안내
-try {
-  if (localStorage.getItem(STORAGE_KEY)) showDone(true);
-} catch (e) {}
-</script>
 </body>
 </html>
